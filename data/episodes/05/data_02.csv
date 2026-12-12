@@ -1,0 +1,6 @@
+age_group_householder,savings_10k_yen,debt_10k_yen,annual_income_10k_yen,savings_income_ratio_pct,debt_holder_share_pct,net_savings_10k_yen
+40歳未満,994,1882,767,129.6,64.3,-888
+40～49歳,1381,1483,871,158.6,67.0,-102
+50～59歳,1756,743,905,194.0,53.7,1013
+60～69歳,2843,234,646,440.1,26.5,2609
+70歳以上,2471,81,442,559.0,10.4,2390
