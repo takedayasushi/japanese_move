@@ -163,6 +163,18 @@
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 5px 4px; border-bottom: 1px solid var(--line); text-align: left; }
     td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .header-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .site-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .site-nav a {
+      color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px;
+      padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    }
+    .site-nav a.active { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+    .new-badge {
+      display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700;
+      color: var(--accent); text-decoration: none;
+    }
+    .new-badge:hover { text-decoration: underline; }
     footer {
       max-width: 1180px;
       margin: 0 auto;
@@ -175,12 +187,20 @@
 </head>
 <body>
   <header>
-    <div class="wrap">
-      <div class="kicker">『統計で読む日本』特別編</div>
-      <h1>日本人の県外移動アニメーション</h1>
-      <span class="honesty-badge">
-        実測値のみ・補間なし（年齢5歳階級・2024年・視覚遷移0.8秒）
-      </span>
+    <div class="wrap header-inner">
+      <div>
+        <div class="kicker">『統計で読む日本』特別編</div>
+        <h1>日本人の県外移動アニメーション</h1>
+        <span class="honesty-badge">
+          実測値のみ・補間なし（年齢5歳階級・2024年・視覚遷移0.8秒）
+        </span>
+        <br />
+        <a class="new-badge" href="series.html?ep=07">新着：統計で読む日本 第7回『空き家』を見る →</a>
+      </div>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a href="index.html" class="active" aria-current="page">県間移動アニメ</a>
+        <a href="series.html">統計で読む日本</a>
+      </nav>
     </div>
   </header>
 

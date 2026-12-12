@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>統計で読む日本</title>
+  <link rel="stylesheet" href="css/series.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <div class="kicker">週次シリーズ</div>
+        <div class="site-title">統計で読む日本</div>
+      </div>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a href="index.html">県間移動アニメ</a>
+        <a href="series.html" class="active" aria-current="page">統計で読む日本</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="app">
+    <p class="loading">読み込み中...</p>
+  </main>
+  <footer class="wrap site-footer">
+    <p><strong>制作</strong> SparkとMuseの共同制作（『統計で読む日本』）</p>
+    <p>数値は公的統計の公表値に基づきます。各回の出典・集計範囲・注記は記事末尾をご覧ください。</p>
+  </footer>
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="グラフ拡大表示">
+    <button id="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+  <script src="js/series.js"></script>
+</body>
+</html>
