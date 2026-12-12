@@ -70,3 +70,9 @@ th{background:#f1f5f9;position:sticky;top:0}
   .grid{grid-template-columns:1fr}
   .header-inner{align-items:flex-start;flex-direction:column}
 }
+.special-grid{grid-template-columns:repeat(2,1fr)}
+.special-card .ep-links{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.special-card .ep-links a{color:var(--accent);text-decoration:none;font-weight:700}
+.back-link{font-size:14px;margin:0 0 14px}
+.back-link a{color:var(--accent);text-decoration:none;font-weight:700}
+@media (max-width:768px){.special-grid{grid-template-columns:1fr}}

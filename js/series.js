@@ -51,7 +51,7 @@
         <h1>統計で読む日本</h1>
         <p>公的統計を毎週1テーマずつ取り上げ、グラフと元データ、出典を添えて読み解きます。</p>
       </section>
-      <div class="related"><strong>特別編アニメーション</strong>：<a href="index.html">人口移動（県間移動アニメ）</a> ／ <a href="households.html">100軒の家・単身化アニメ</a></div>
+      <div class="related"><strong>特別編アニメーション</strong>：<a href="special.html">特別編一覧</a> ／ <a href="index.html">人口移動（県間移動アニメ）</a> ／ <a href="households.html">100軒の家・単身化アニメ</a></div>
       <article class="pickup">
         <div>${latest.charts && latest.charts[0] ? `<img data-src="${esc(latest.charts[0].src)}" alt="${esc(latest.charts[0].alt)}">` : ''}</div>
         <div>
