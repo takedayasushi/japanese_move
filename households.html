@@ -30,6 +30,16 @@
       <button id="mode-pref" class="mode-tab" type="button" role="tab" aria-selected="false">2025年 都道府県で比べる</button>
     </div>
 
+    <div id="time-controls" class="controls-bar">
+      <button id="play-btn" class="btn play-btn" type="button">⏸ 一時停止</button>
+      <strong id="year-label" class="year-label">1970年</strong>
+      <div class="slider-box">
+        <label class="slider-label" for="year-slider">年（5年ごと）</label>
+        <input id="year-slider" type="range" min="0" max="11" step="1" value="0" />
+        <div class="slider-scale"><span>1970</span><span>2000</span><span>2025</span></div>
+      </div>
+    </div>
+
     <section class="households-layout" aria-live="polite">
       <div class="panel stage-panel">
         <div class="stage-head">
@@ -60,15 +70,6 @@
 
       <aside class="panel control-panel">
         <p id="story" class="story">データを読み込んでいます。</p>
-        <div id="time-controls">
-          <div class="play-row">
-            <button id="play-btn" class="btn play-btn" type="button">▶ 再生</button>
-            <strong id="year-label" class="year-label">1970年</strong>
-          </div>
-          <label class="slider-label" for="year-slider">年（5年ごと）</label>
-          <input id="year-slider" type="range" min="0" max="11" step="1" value="0" />
-          <div class="slider-scale"><span>1970</span><span>2000</span><span>2025</span></div>
-        </div>
         <div id="pref-controls" hidden>
           <label class="slider-label" for="pref-select">都道府県</label>
           <select id="pref-select"></select>

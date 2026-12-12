@@ -3,6 +3,9 @@
 .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
 .mode-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .mode-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.controls-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.controls-bar .slider-box{flex:1 1 260px;min-width:220px}
+.controls-bar .play-btn{font-size:16px;padding:12px 22px;border-radius:10px;min-width:132px}
 .households-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:16px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -12,7 +15,8 @@
 .house-frame{position:relative;border:3px solid #94a3b8;border-top:0;border-radius:0 0 14px 14px;min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:54px 18px 34px;background:linear-gradient(#fff,#f8fafc)}
 .roof{position:absolute;left:50%;top:-54px;width:76%;height:76px;transform:translateX(-50%) rotate(45deg);border-top:3px solid #94a3b8;border-left:3px solid #94a3b8;border-radius:10px 0 0 0;background:#fff}
 .people{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,18px);min-height:150px}
-.person{position:relative;width:44px;height:128px;transition:opacity .5s ease,transform .5s ease}
+.person{position:relative;width:44px;height:128px;transition:opacity .5s ease,transform .5s ease;animation:person-in .6s ease both}
+@keyframes person-in{from{opacity:0}to{opacity:1}}
 .person::before{content:"";position:absolute;left:50%;top:0;width:34px;height:34px;transform:translateX(-50%);border-radius:50%;background:var(--accent)}
 .person::after{content:"";position:absolute;left:50%;bottom:0;width:42px;height:82px;transform:translateX(-50%);border-radius:22px 22px 8px 8px;background:#7db3f2}
 .person.partial{transform-origin:bottom}

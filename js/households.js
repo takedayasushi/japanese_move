@@ -83,7 +83,10 @@
     let cursor = 0;
     parts.forEach((part, pi) => {
       for (let i = 0; i < counts[pi]; i++) {
-        const tile = tiles[cursor++];
+        const tile = tiles[cursor];
+        // 左上から波のように色が変わるよう、位置に応じて遅延させる
+        tile.style.transitionDelay = `${(Math.floor(cursor / 10) + (cursor % 10)) * 28}ms`;
+        cursor++;
         tile.style.background = part.color;
         tile.dataset.detail = `${part.label}：${fmtPct(part.pct)}（100軒表示では${counts[pi]}軒）`;
         tile.setAttribute('aria-label', tile.dataset.detail);
@@ -142,6 +145,10 @@
     $('summary').innerHTML = `<dl><dt>単独世帯割合</dt><dd>${fmtPct(p.single)}</dd><dt>一般世帯数</dt><dd>${fmtMan(p.households)}</dd><dt>1世帯当たり人員</dt><dd>${Number(p.persons).toFixed(2)}人</dd></dl>`;
   }
 
+  const STEP_MS = 1600;      // 5年ごとの1コマ
+  const END_HOLD_MS = 3000;  // 2025年で少し止めてから最初に戻る
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function setMode(next, push = true) {
     mode = next; stop();
     $('mode-time').classList.toggle('active', mode === 'time');
@@ -151,22 +158,36 @@
     $('time-controls').hidden = mode !== 'time';
     $('pref-controls').hidden = mode !== 'pref';
     if (push) history.replaceState(null, '', mode === 'pref' ? 'households.html?mode=pref' : 'households.html');
-    if (mode === 'time') renderTime(); else renderPref();
+    if (mode === 'time') {
+      renderTime();
+      if (!reducedMotion) startPlay();  // 開いたら自動でアニメーションが始まる
+    } else {
+      renderPref();
+    }
   }
   function stop() {
-    if (timer) clearInterval(timer);
+    if (timer) clearTimeout(timer);
     timer = null; $('play-btn').textContent = '▶ 再生';
+  }
+  function startPlay() {
+    if (timer) return;
+    $('play-btn').textContent = '⏸ 一時停止';
+    const tick = () => {
+      if (yearIndex >= timeRows.length - 1) {
+        // 最終年で少し見せてから1970年へ戻って繰り返す
+        timer = setTimeout(() => { yearIndex = 0; renderTime(); timer = setTimeout(tick, STEP_MS); }, END_HOLD_MS);
+        return;
+      }
+      yearIndex++;
+      renderTime();
+      timer = setTimeout(tick, STEP_MS);
+    };
+    timer = setTimeout(tick, STEP_MS);
   }
   $('play-btn').addEventListener('click', () => {
     if (timer) { stop(); return; }
-    if (yearIndex >= timeRows.length - 1) yearIndex = 0;
-    renderTime();
-    $('play-btn').textContent = '⏸ 一時停止';
-    timer = setInterval(() => {
-      yearIndex++;
-      renderTime();
-      if (yearIndex >= timeRows.length - 1) stop();
-    }, 1150);
+    if (yearIndex >= timeRows.length - 1) { yearIndex = 0; renderTime(); }
+    startPlay();
   });
   $('year-slider').addEventListener('input', e => { stop(); yearIndex = Number(e.target.value); renderTime(); });
   $('mode-time').addEventListener('click', () => setMode('time'));
