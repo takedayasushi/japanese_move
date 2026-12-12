@@ -1,9 +1,10 @@
+[hidden]{display:none!important}
 .households-main{padding-top:22px}
 .households-lead{max-width:900px}
 .mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
 .mode-tab{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .mode-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.controls-bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.controls-bar{position:sticky;top:10px;z-index:40;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:0 8px 20px rgba(15,23,42,.14)}
 .controls-bar .slider-box{flex:1 1 260px;min-width:220px}
 .controls-bar .play-btn{font-size:16px;padding:12px 22px;border-radius:10px;min-width:132px}
 .households-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:16px;align-items:start}
@@ -12,13 +13,14 @@
 .stage-head h2{margin:0;font-size:21px;line-height:1.4}
 .stage-badge{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
 .prologue{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,.8fr);gap:22px;align-items:center;min-height:430px}
-.house-frame{position:relative;border:3px solid #94a3b8;border-top:0;border-radius:0 0 14px 14px;min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:54px 18px 34px;background:linear-gradient(#fff,#f8fafc)}
-.roof{position:absolute;left:50%;top:-54px;width:76%;height:76px;transform:translateX(-50%) rotate(45deg);border-top:3px solid #94a3b8;border-left:3px solid #94a3b8;border-radius:10px 0 0 0;background:#fff}
-.people{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,18px);min-height:150px}
-.person{position:relative;width:44px;height:128px;transition:opacity .5s ease,transform .5s ease;animation:person-in .6s ease both}
+.house-wrap{display:flex;flex-direction:column;min-width:0}
+.roof{display:block;width:100%;height:clamp(44px,7vw,72px);margin-bottom:-3px}
+.house-frame{border:3px solid #94a3b8;border-top:0;border-radius:0 0 14px 14px;min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:34px 18px;background:linear-gradient(#fff,#f8fafc)}
+.people{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,18px);min-height:150px;max-width:100%}
+.person{position:relative;flex:none;width:40px;height:128px;transition:opacity .5s ease,transform .5s ease;animation:person-in .6s ease both}
 @keyframes person-in{from{opacity:0}to{opacity:1}}
-.person::before{content:"";position:absolute;left:50%;top:0;width:34px;height:34px;transform:translateX(-50%);border-radius:50%;background:var(--accent)}
-.person::after{content:"";position:absolute;left:50%;bottom:0;width:42px;height:82px;transform:translateX(-50%);border-radius:22px 22px 8px 8px;background:#7db3f2}
+.person::before{content:"";position:absolute;left:50%;top:0;width:30px;height:30px;transform:translateX(-50%);border-radius:50%;background:var(--accent)}
+.person::after{content:"";position:absolute;left:50%;bottom:0;width:38px;height:82px;transform:translateX(-50%);border-radius:22px 22px 8px 8px;background:#7db3f2}
 .person.partial{transform-origin:bottom}
 .prologue-stats{display:grid;gap:26px}
 .prologue-stats strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -54,4 +56,5 @@ select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);bo
 .article-links a:hover{text-decoration:underline}
 .households-sources{max-width:900px}
 .households-sources a{color:var(--accent);font-weight:700}
-@media(max-width:880px){.households-layout{grid-template-columns:1fr}.prologue{grid-template-columns:1fr;min-height:0}.house-frame{min-height:260px;margin-top:42px}.panel{padding:14px}}
+@media(max-width:880px){.households-layout{grid-template-columns:1fr}.prologue{grid-template-columns:1fr;min-height:0}.house-frame{min-height:260px}.panel{padding:14px}}
+@media(max-width:640px){.controls-bar{top:6px;gap:10px;padding:10px 12px;flex-wrap:nowrap}.controls-bar .play-btn{min-width:0;padding:10px 12px;font-size:15px;white-space:nowrap}.year-label{font-size:22px;white-space:nowrap}.controls-bar .slider-box{flex:1 1 90px;min-width:80px}.controls-bar .slider-label,.controls-bar .slider-scale{display:none}}
