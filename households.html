@@ -23,7 +23,7 @@
 
   <main class="wrap households-main">
     <p class="back-link"><a href="special.html">← 特別編アニメーション一覧へ戻る</a></p>
-    <p class="lead households-lead">日本の世帯を100軒に縮めて見ます。青い家が1人世帯です。1970年から2000年は平均人員の縮小を、2005年以降は世帯人員別の内訳を、データのある範囲だけで描きます。</p>
+    <p class="lead households-lead">日本の世帯を100軒に縮めて見ます。青い家が1人世帯です。上の「平均人員」と下の「100軒の内訳」を、1970年から2025年まで同時に動かします。世帯人員別の内訳データは2005年以降のため、それより前は内訳を描かず、その旨を表示します。</p>
 
     <div class="mode-tabs" role="tablist" aria-label="表示モード">
       <button id="mode-time" class="mode-tab active" type="button" role="tab" aria-selected="true">全国の時系列 1970→2025</button>
@@ -46,28 +46,40 @@
           <h2 id="stage-title">読み込み中...</h2>
           <span id="stage-badge" class="stage-badge"></span>
         </div>
-        <div id="prologue" class="prologue" hidden>
-          <div class="house-wrap" aria-hidden="true">
-            <svg class="roof" viewBox="0 0 100 26" preserveAspectRatio="none" focusable="false"><path d="M1 25 L50 1.5 L99 25" fill="none" stroke="#94a3b8" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
-            <div class="house-frame">
-              <div id="people" class="people"></div>
+        <section id="avg-panel" class="sub-panel" aria-label="1世帯当たり平均人員">
+          <h3 class="sub-title">1世帯当たり平均人員（1970→2025）</h3>
+          <div id="prologue" class="prologue">
+            <div class="house-wrap" aria-hidden="true">
+              <svg class="roof" viewBox="0 0 100 26" preserveAspectRatio="none" focusable="false"><path d="M1 25 L50 1.5 L99 25" fill="none" stroke="#94a3b8" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <div class="house-frame">
+                <div id="people" class="people"></div>
+              </div>
+            </div>
+            <div class="prologue-stats">
+              <div><span class="stat-label">1世帯当たり平均人員</span><strong id="avg-persons">—</strong></div>
+              <div>
+                <span class="stat-label">総世帯数</span><strong id="total-households">—</strong>
+                <div class="total-bar" aria-hidden="true"><span id="total-bar-fill"></span></div>
+                <small>バーの長さは2025年の総世帯数を100とした相対値</small>
+              </div>
             </div>
           </div>
-          <div class="prologue-stats">
-            <div><span class="stat-label">1世帯当たり平均人員</span><strong id="avg-persons">—</strong></div>
-            <div>
-              <span class="stat-label">総世帯数</span><strong id="total-households">—</strong>
-              <div class="total-bar" aria-hidden="true"><span id="total-bar-fill"></span></div>
-              <small>バーの長さは2025年の総世帯数を100とした相対値</small>
+        </section>
+        <section id="grid-panel" class="sub-panel" aria-label="100軒の内訳">
+          <h3 class="sub-title" id="grid-title">100軒の内訳（世帯人員別）</h3>
+          <div id="grid-wrap">
+            <div class="grid-box">
+              <div id="house-grid" class="house-grid" role="img" aria-label="100軒の世帯構成グリッド"></div>
+              <div id="grid-placeholder" class="grid-placeholder" hidden>
+                <strong>世帯人員別の内訳データは2005年から</strong>
+                <span id="grid-placeholder-sub"></span>
+              </div>
             </div>
+            <p id="tile-detail" class="tile-detail">タイルをタップ／クリックすると、区分と正確な割合を表示します。</p>
           </div>
-        </div>
-        <div id="grid-wrap" hidden>
-          <div id="house-grid" class="house-grid" role="img" aria-label="100軒の世帯構成グリッド"></div>
-          <p id="tile-detail" class="tile-detail">タイルをタップ／クリックすると、区分と正確な割合を表示します。</p>
-        </div>
-        <div id="legend" class="legend"></div>
-        <p id="mode-note" class="note"></p>
+          <div id="legend" class="legend"></div>
+          <p id="mode-note" class="note"></p>
+        </section>
       </div>
 
       <aside class="panel control-panel">
@@ -89,7 +101,7 @@
       <h2>出典・注記</h2>
       <ul>
         <li>総務省統計局「令和7年国勢調査 人口速報集計 結果の概要」および「人口等基本集計 結果の概要」（第3回・第4回記事の元データCSVを使用）。</li>
-        <li>1970〜2000年は世帯人員別構成比の手元データがないため、100軒グリッドは描かず、平均人員と総世帯数のみを表示します。</li>
+        <li>平均人員と総世帯数は1970〜2025年の全期間を表示します。世帯人員別構成比の手元データは2005年以降のため、1970〜2000年の100軒グリッドは内訳を描かず、データ開始年を明示します（推測による補間はしていません）。</li>
         <li>2005年以降の100軒は構成比を最大剰余法で整数化した表示です。正確な割合は凡例とタイル詳細に小数第1位で示します。</li>
         <li>都道府県別は単独世帯割合のみの2区分表示です。</li>
       </ul>

@@ -12,10 +12,13 @@
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .stage-head h2{margin:0;font-size:21px;line-height:1.4}
 .stage-badge{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
-.prologue{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,.8fr);gap:22px;align-items:center;min-height:430px}
+.sub-panel{margin-top:6px}
+.sub-panel + .sub-panel{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.sub-title{margin:0 0 14px;font-size:16px;line-height:1.4}
+.prologue{display:grid;grid-template-columns:minmax(240px,1fr) minmax(220px,.8fr);gap:22px;align-items:center}
 .house-wrap{display:flex;flex-direction:column;min-width:0}
 .roof{display:block;width:100%;height:clamp(44px,7vw,72px);margin-bottom:-3px}
-.house-frame{border:3px solid #94a3b8;border-top:0;border-radius:0 0 14px 14px;min-height:300px;display:flex;align-items:flex-end;justify-content:center;padding:34px 18px;background:linear-gradient(#fff,#f8fafc)}
+.house-frame{border:3px solid #94a3b8;border-top:0;border-radius:0 0 14px 14px;min-height:230px;display:flex;align-items:flex-end;justify-content:center;padding:30px 18px;background:linear-gradient(#fff,#f8fafc)}
 .people{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,18px);min-height:150px;max-width:100%}
 .person{position:relative;flex:none;width:40px;height:128px;transition:opacity .5s ease,transform .5s ease;animation:person-in .6s ease both}
 @keyframes person-in{from{opacity:0}to{opacity:1}}
@@ -28,8 +31,14 @@
 .total-bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0 6px}
 .total-bar span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .5s ease}
 .prologue-stats small{color:var(--muted)}
+.grid-box{position:relative;max-width:640px;margin:0 auto}
 .house-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.8vw,8px);aspect-ratio:1/1;max-height:640px;margin:0 auto}
 .tile{border:1px solid rgba(15,23,42,.12);border-radius:22%;cursor:pointer;padding:0;min-width:0;transition:background-color .5s ease,transform .15s ease}
+.tile.unknown{cursor:default;background:repeating-linear-gradient(45deg,#eef2f7 0 6px,#e2e8f0 6px 12px)}
+.tile.unknown:hover,.tile.unknown:focus-visible{transform:none;outline:none}
+.grid-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;pointer-events:none}
+.grid-placeholder strong{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:clamp(15px,2.6vw,19px);line-height:1.5}
+.grid-placeholder span{background:rgba(255,255,255,.92);border-radius:8px;padding:4px 12px;color:var(--muted);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .tile:hover,.tile:focus-visible{transform:scale(1.08);outline:2px solid #0f172a;outline-offset:1px}
 .tile-detail{min-height:1.7em;color:var(--muted);font-size:14px;margin:12px 0 0;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -56,5 +65,5 @@ select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);bo
 .article-links a:hover{text-decoration:underline}
 .households-sources{max-width:900px}
 .households-sources a{color:var(--accent);font-weight:700}
-@media(max-width:880px){.households-layout{grid-template-columns:1fr}.prologue{grid-template-columns:1fr;min-height:0}.house-frame{min-height:260px}.panel{padding:14px}}
+@media(max-width:880px){.households-layout{grid-template-columns:1fr}.prologue{grid-template-columns:1fr}.house-frame{min-height:210px}.panel{padding:14px}}
 @media(max-width:640px){.controls-bar{top:6px;gap:10px;padding:10px 12px;flex-wrap:nowrap}.controls-bar .play-btn{min-width:0;padding:10px 12px;font-size:15px;white-space:nowrap}.year-label{font-size:22px;white-space:nowrap}.controls-bar .slider-box{flex:1 1 90px;min-width:80px}.controls-bar .slider-label,.controls-bar .slider-scale{display:none}}

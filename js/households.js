@@ -15,8 +15,8 @@
     1985: '平均3.17人。縮小は止まらず、世帯数だけが伸び続けます。',
     1990: '平均3.01人。3人を割り込む直前まで来ました。',
     1995: '平均2.85人。この5年ごとの系列では、初めて3人を下回ります。',
-    2000: '平均2.70人。2005年からは、100軒の内訳を見ます。',
-    2005: '内訳データ開始。100軒のうち1人世帯は29.5%（約30軒）です。',
+    2000: '平均2.70人。次の2005年から、下の100軒の内訳が描けるようになります。',
+    2005: '平均2.58人。内訳データ開始。100軒のうち1人世帯は29.5%（約30軒）です。',
     2010: '1人世帯は32.4%。青い家が3分の1に迫ります。',
     2015: '1人世帯は34.5%。2人世帯との差が広がります。',
     2020: '1人世帯は38.0%。4割が目前です。',
@@ -87,6 +87,7 @@
         // 左上から波のように色が変わるよう、位置に応じて遅延させる
         tile.style.transitionDelay = `${(Math.floor(cursor / 10) + (cursor % 10)) * 28}ms`;
         cursor++;
+        tile.classList.remove('unknown');
         tile.style.background = part.color;
         tile.dataset.detail = `${part.label}：${fmtPct(part.pct)}（100軒表示では${counts[pi]}軒）`;
         tile.setAttribute('aria-label', tile.dataset.detail);
@@ -95,36 +96,56 @@
     });
     $('legend').innerHTML = parts.map((p, i) =>
       `<span class="legend-item"><span class="swatch" style="background:${p.color}"></span>${p.label} ${fmtPct(p.pct)}（${counts[i]}軒）</span>`).join('');
+    $('tile-detail').textContent = 'タイルをタップ／クリックすると、区分と正確な割合を表示します。';
     return counts;
+  }
+
+  function renderGridPlaceholder(year) {
+    // 構成比データのない年は内訳を推測で描かず、斜線タイル＋明示で見せる
+    tiles.forEach((tile, i) => {
+      tile.style.transitionDelay = `${(Math.floor(i / 10) + (i % 10)) * 28}ms`;
+      tile.classList.add('unknown');
+      tile.style.background = '';
+      tile.dataset.detail = '世帯人員別の内訳データは2005年以降のため、この年の内訳は表示していません。';
+      tile.setAttribute('aria-label', tile.dataset.detail);
+      tile.title = tile.dataset.detail;
+    });
+    $('grid-placeholder').hidden = false;
+    $('grid-placeholder-sub').textContent = `${year}年：内訳が描けるまであと${2005 - year}年`;
+    $('legend').innerHTML = '';
+    $('tile-detail').textContent = '内訳データは2005年から。上の平均人員と総世帯数は1970年から表示しています。';
   }
 
   function renderTime() {
     const row = timeRows[yearIndex];
+    const avg = Number(row.persons_per_household_total);
+    const hasShares = row.share_1person_pct !== '' && row.share_1person_pct != null;
     $('year-slider').value = String(yearIndex);
     $('year-label').textContent = `${row.year}年`;
     $('story').textContent = stories[row.year] || '';
-    if (row.year <= 2000) {
-      $('stage-title').textContent = `${row.year}年：家が小さくなっていく時代`;
-      $('stage-badge').textContent = '第1幕（序章）';
-      $('prologue').hidden = false; $('grid-wrap').hidden = true;
-      $('legend').innerHTML = '';
-      $('mode-note').textContent = 'この時期は世帯人員別構成比の手元データがないため、100軒の内訳は描いていません。';
-      const avg = Number(row.persons_per_household_total);
-      const full = Math.floor(avg), frac = avg - full;
-      $('people').innerHTML = Array.from({ length: full }, () => '<span class="person"></span>').join('')
-        + (frac > 0 ? `<span class="person partial" style="opacity:${(0.25 + frac * 0.75).toFixed(2)};transform:scaleY(${(0.45 + frac * 0.55).toFixed(2)})"></span>` : '');
-      $('avg-persons').textContent = `${avg.toFixed(2)}人`;
-      $('total-households').textContent = fmtMan(row.households_total);
-      $('total-bar-fill').style.width = `${(Number(row.households_total) / Number(national2025.households_total) * 100).toFixed(1)}%`;
-      $('summary').innerHTML = `<dl><dt>総世帯数</dt><dd>${fmtMan(row.households_total)}</dd><dt>人口</dt><dd>${Math.round(Number(row.population) / 10000).toLocaleString('ja-JP')}万人</dd><dt>平均人員</dt><dd>${avg.toFixed(2)}人</dd></dl>`;
-    } else {
-      $('stage-title').textContent = `${row.year}年：100軒の内訳`;
-      $('stage-badge').textContent = '第2幕（本編）';
-      $('prologue').hidden = true; $('grid-wrap').hidden = false;
+    $('stage-title').textContent = `${row.year}年：平均${avg.toFixed(2)}人${hasShares ? `、1人世帯${fmtPct(row.share_1person_pct)}` : ''}`;
+    $('stage-badge').textContent = '平均人員＋100軒の内訳';
+    $('grid-title').textContent = '100軒の内訳（世帯人員別）';
+
+    // 上：平均人員ピクトグラム（1970〜2025年を通して更新）
+    const full = Math.floor(avg), frac = avg - full;
+    $('people').innerHTML = Array.from({ length: full }, () => '<span class="person"></span>').join('')
+      + (frac > 0 ? `<span class="person partial" style="opacity:${(0.25 + frac * 0.75).toFixed(2)};transform:scaleY(${(0.45 + frac * 0.55).toFixed(2)})"></span>` : '');
+    $('avg-persons').textContent = `${avg.toFixed(2)}人`;
+    $('total-households').textContent = fmtMan(row.households_total);
+    $('total-bar-fill').style.width = `${(Number(row.households_total) / Number(national2025.households_total) * 100).toFixed(1)}%`;
+
+    // 下：100軒グリッド（2005年以降は内訳、それより前は明示付きプレースホルダー）
+    if (hasShares) {
+      $('grid-placeholder').hidden = true;
       $('mode-note').textContent = '左上から1人・2人・3人・4人・5人以上の順に整列配置しています。';
       renderGrid(categories.map(c => ({ label: c.label, pct: Number(row[c.key]), color: c.color })));
-      $('summary').innerHTML = `<dl><dt>1人世帯</dt><dd>${fmtPct(row.share_1person_pct)}</dd><dt>総世帯数</dt><dd>${fmtMan(row.households_total)}</dd><dt>平均人員（総世帯）</dt><dd>${Number(row.persons_per_household_total).toFixed(2)}人</dd></dl>`;
+    } else {
+      $('mode-note').textContent = 'この時期は世帯人員別構成比の手元データがないため、100軒の内訳は描いていません。';
+      renderGridPlaceholder(row.year);
     }
+
+    $('summary').innerHTML = `<dl><dt>平均人員（総世帯）</dt><dd>${avg.toFixed(2)}人</dd><dt>1人世帯</dt><dd>${hasShares ? fmtPct(row.share_1person_pct) : '—（2005年から）'}</dd><dt>総世帯数</dt><dd>${fmtMan(row.households_total)}</dd><dt>人口</dt><dd>${Math.round(Number(row.population) / 10000).toLocaleString('ja-JP')}万人</dd></dl>`;
   }
 
   function renderPref() {
@@ -133,7 +154,9 @@
     document.querySelectorAll('.preset').forEach(b => b.classList.toggle('active', b.dataset.name === p.name));
     $('stage-title').textContent = `2025年 ${p.name}：100軒のうち単独世帯は${fmtPct(p.single)}`;
     $('stage-badge').textContent = '都道府県モード';
-    $('prologue').hidden = true; $('grid-wrap').hidden = false;
+    $('avg-panel').hidden = true;
+    $('grid-placeholder').hidden = true;
+    $('grid-title').textContent = '100軒の内訳（単独世帯かどうか）';
     $('story').textContent = p.name === '東京都'
       ? '東京は53.0%。100軒のうち53軒が1人世帯で、唯一の過半数です。'
       : `${p.name}の単独世帯割合は${fmtPct(p.single)}。全国41.4%、東京53.0%と比べてみてください。`;
@@ -159,6 +182,7 @@
     $('pref-controls').hidden = mode !== 'pref';
     if (push) history.replaceState(null, '', mode === 'pref' ? 'households.html?mode=pref' : 'households.html');
     if (mode === 'time') {
+      $('avg-panel').hidden = false;
       renderTime();
       if (!reducedMotion) startPlay();  // 開いたら自動でアニメーションが始まる
     } else {
