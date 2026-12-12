@@ -123,7 +123,11 @@
       "notes": [
         "上段は総世帯（一般世帯＋施設等の世帯）ベースです。一般世帯のみの1世帯当たり人員は2025年2.10人です。"
       ],
-      "csv": "data/episodes/03/data.csv"
+      "csv": "data/episodes/03/data.csv",
+      "relatedAnimation": {
+        "label": "このテーマを「100軒の家・単身化アニメ」で動かして見る",
+        "href": "households.html"
+      }
     },
     {
       "id": "04",
@@ -168,8 +172,8 @@
         }
       ],
       "relatedAnimation": {
-        "label": "このテーマを「県間移動アニメ」で動かして見る",
-        "href": "index.html"
+        "label": "このテーマを「100軒の家・単身化アニメ（都道府県モード）」で動かして見る",
+        "href": "households.html?mode=pref"
       },
       "sources": [
         "総務省統計局「令和7年国勢調査 人口等基本集計」（原数値）第1-1表・第10表・第12-3表"

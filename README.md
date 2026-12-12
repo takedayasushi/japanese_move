@@ -80,3 +80,12 @@ Python 3.10+ と openpyxl が必要です（`pip install openpyxl`）。
 1. `data/episodes/{番号}/` にグラフ（PNGをBase64化した `chart_01.b64.txt` 等）とCSV（`data.csv` 等）を置く
 2. `data/episodes.json` の `episodes` 配列に該当回のメタデータを追記する
 3. 変更差分をpushする（HTML・JSの変更は不要）
+
+## 特別編アニメーション第2弾「100軒の家・単身化アニメ」（2026-12-12追加）
+
+設計はSpark、実装はMuseです。
+
+- `households.html`：1970〜2000年は平均人員と総世帯数の序章、2005〜2025年は世帯人員別構成比を100軒グリッドで表示する本編、`?mode=pref` は2025年都道府県別の単独世帯割合（2区分）表示。
+- `data/household_1970-2025.csv` / `data/household_prefectures_2025.csv`：第3回・第4回の元データCSVをそのまま配置し、`js/households.js` が読み込みます。
+- 第3回記事は時系列モード、第4回記事は都道府県モードへ相互リンクします。週次追加（`data/episodes.json`）には影響しません。
+- 100軒表示は最大剰余法で整数化し、正確な構成比は凡例・タイル詳細に小数第1位で示します。1970〜2000年は構成比データがないため内訳を描きません。

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100軒の家・単身化アニメ｜統計で読む日本 特別編</title>
+  <link rel="stylesheet" href="css/series.css" />
+  <link rel="stylesheet" href="css/households.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <div class="kicker">『統計で読む日本』特別編アニメーション第2弾</div>
+        <div class="site-title">100軒の家・単身化アニメ</div>
+      </div>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a href="index.html">県間移動アニメ</a>
+        <a href="households.html" class="active" aria-current="page">100軒の家</a>
+        <a href="series.html">統計で読む日本</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap households-main">
+    <p class="lead households-lead">日本の世帯を100軒に縮めて見ます。青い家が1人世帯です。1970年から2000年は平均人員の縮小を、2005年以降は世帯人員別の内訳を、データのある範囲だけで描きます。</p>
+
+    <div class="mode-tabs" role="tablist" aria-label="表示モード">
+      <button id="mode-time" class="mode-tab active" type="button" role="tab" aria-selected="true">全国の時系列 1970→2025</button>
+      <button id="mode-pref" class="mode-tab" type="button" role="tab" aria-selected="false">2025年 都道府県で比べる</button>
+    </div>
+
+    <section class="households-layout" aria-live="polite">
+      <div class="panel stage-panel">
+        <div class="stage-head">
+          <h2 id="stage-title">読み込み中...</h2>
+          <span id="stage-badge" class="stage-badge"></span>
+        </div>
+        <div id="prologue" class="prologue" hidden>
+          <div class="house-frame" aria-hidden="true">
+            <div class="roof"></div>
+            <div id="people" class="people"></div>
+          </div>
+          <div class="prologue-stats">
+            <div><span class="stat-label">1世帯当たり平均人員</span><strong id="avg-persons">—</strong></div>
+            <div>
+              <span class="stat-label">総世帯数</span><strong id="total-households">—</strong>
+              <div class="total-bar" aria-hidden="true"><span id="total-bar-fill"></span></div>
+              <small>バーの長さは2025年の総世帯数を100とした相対値</small>
+            </div>
+          </div>
+        </div>
+        <div id="grid-wrap" hidden>
+          <div id="house-grid" class="house-grid" role="img" aria-label="100軒の世帯構成グリッド"></div>
+          <p id="tile-detail" class="tile-detail">タイルをタップ／クリックすると、区分と正確な割合を表示します。</p>
+        </div>
+        <div id="legend" class="legend"></div>
+        <p id="mode-note" class="note"></p>
+      </div>
+
+      <aside class="panel control-panel">
+        <p id="story" class="story">データを読み込んでいます。</p>
+        <div id="time-controls">
+          <div class="play-row">
+            <button id="play-btn" class="btn play-btn" type="button">▶ 再生</button>
+            <strong id="year-label" class="year-label">1970年</strong>
+          </div>
+          <label class="slider-label" for="year-slider">年（5年ごと）</label>
+          <input id="year-slider" type="range" min="0" max="11" step="1" value="0" />
+          <div class="slider-scale"><span>1970</span><span>2000</span><span>2025</span></div>
+        </div>
+        <div id="pref-controls" hidden>
+          <label class="slider-label" for="pref-select">都道府県</label>
+          <select id="pref-select"></select>
+          <div id="preset-row" class="preset-row" aria-label="注目プリセット"></div>
+        </div>
+        <div id="summary" class="summary-box"></div>
+        <div class="article-links">
+          <a href="series.html?ep=03">第3回『世帯人員の縮小』の記事を読む →</a>
+          <a href="series.html?ep=04">第4回『世帯の変化・都道府県版』の記事を読む →</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sources households-sources">
+      <h2>出典・注記</h2>
+      <ul>
+        <li>総務省統計局「令和7年国勢調査 人口速報集計 結果の概要」および「人口等基本集計 結果の概要」（第3回・第4回記事の元データCSVを使用）。</li>
+        <li>1970〜2000年は世帯人員別構成比の手元データがないため、100軒グリッドは描かず、平均人員と総世帯数のみを表示します。</li>
+        <li>2005年以降の100軒は構成比を最大剰余法で整数化した表示です。正確な割合は凡例とタイル詳細に小数第1位で示します。</li>
+        <li>都道府県別は単独世帯割合のみの2区分表示です。</li>
+      </ul>
+      <p>元データ：<a href="data/household_1970-2025.csv" download>全国時系列CSV</a> ／ <a href="data/household_prefectures_2025.csv" download>都道府県別CSV</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p><strong>制作</strong> SparkとMuseの共同制作（設計：Spark／実装：Muse）</p>
+    <p>数値は公的統計の公表値に基づきます。補間はしていません。</p>
+  </footer>
+  <script src="js/households.js"></script>
+</body>
+</html>
