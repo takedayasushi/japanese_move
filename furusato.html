@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふるさと納税・首位の変遷バーチャートレース｜統計で読む日本 特別編</title>
+  <link rel="stylesheet" href="css/series.css" />
+  <link rel="stylesheet" href="css/furusato.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <div class="kicker">『統計で読む日本』特別編アニメーション第3弾</div>
+        <div class="site-title">ふるさと納税・首位の変遷</div>
+      </div>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <a href="special.html" class="active" aria-current="page">特別編</a>
+        <a href="series.html">統計で読む日本</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap furusato-main">
+    <p class="back-link"><a href="special.html">← 特別編アニメーション一覧へ戻る</a></p>
+    <p class="lead">どの都道府県が、ふるさと納税を一番集めているのでしょうか。2008年度から2025年度まで、47都道府県の受入額（都道府県分＋市区町村分）の上位12を、順位の入れ替わりが分かるバーチャートレースで追います。北海道が首位の年が多い一方、東京・岩手・大阪が首位に立った年もあります。</p>
+
+    <div class="controls-bar">
+      <button id="play-btn" class="btn play-btn" type="button">⏸ 一時停止</button>
+      <strong id="year-label" class="year-label">2008年度</strong>
+      <div class="slider-box">
+        <label class="slider-label" for="year-slider">年度</label>
+        <input id="year-slider" type="range" min="0" max="17" step="0.01" value="0" />
+        <div class="slider-scale"><span>2008</span><span>2015</span><span>2025</span></div>
+      </div>
+    </div>
+
+    <section class="race-panel" aria-live="polite">
+      <div class="race-head">
+        <h2 id="leader-title">読み込み中...</h2>
+        <span id="leader-badge" class="leader-badge"></span>
+      </div>
+      <p id="story" class="story">データを読み込んでいます。</p>
+      <div id="race" class="race" role="img" aria-label="都道府県別ふるさと納税受入額 上位12のバーチャートレース"></div>
+      <p class="note">バーの長さはその年度の首位を100とした相対値です（年度ごとに目盛りが変わります）。数値は億円。年度と年度の間は、動きを見やすくするため直線で補間して表示しています。年度の区切り（2008、2009、…）の数値が公表値です。</p>
+    </section>
+
+    <section class="sources">
+      <h2>出典・注記</h2>
+      <ul>
+        <li>総務省「各自治体のふるさと納税受入額及び受入件数（平成20年度～令和6年度）」（令和7年度ふるさと納税に関する現況調査、Excel）を、都道府県ごとに合計しました（都道府県分＋市区町村分）。</li>
+        <li>2025年度（令和7年度）は総務省「ふるさと納税に関する現況調査結果（令和8年度実施）」（2026年7月31日公表）の都道府県別受入額（決算見込）です。</li>
+        <li>受入額は地方団体が個人から受領した寄附金です。欠測年度・県はなく、47都道府県×18年度の全数値が公表値に基づきます。推測による補完はしていません（アニメーションの年度間補間は表示上のものです）。</li>
+        <li>作成：Muse（『統計で読む日本』特別編）。</li>
+      </ul>
+      <p>元データ：<a href="data/furusato_pref_series.csv" download>都道府県別受入額の時系列CSV（2008～2025年度）</a> ／ <a href="series.html?ep=08">第8回「ふるさと納税」の記事を読む →</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p><strong>制作</strong> SparkとMuseの共同制作（設計：Spark／実装：Muse）</p>
+    <p>数値は公的統計の公表値に基づきます。出典：総務省「ふるさと納税に関する現況調査」。</p>
+  </footer>
+  <script src="js/furusato.js"></script>
+</body>
+</html>
